@@ -1,7 +1,10 @@
 import { ArrowRight, CheckCircle2, Clock, Gift } from 'lucide-react';
-import { EXCLUSIVE_BONUSES } from '../data/siteContent';
+import { BONUS_PROGRAM_CONFIG, EXCLUSIVE_BONUSES } from '../data/siteContent';
 import { Reveal } from './Reveal';
 import { trackEvent } from '../utils/tracking';
+
+const formatBrl = (value: number) =>
+  value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
 interface ExclusiveBonusesSectionProps {
   onRequestQuote: (origin: string) => void;
@@ -15,6 +18,11 @@ export function ExclusiveBonusesSection({
   onRequestQuote,
 }: ExclusiveBonusesSectionProps) {
   const totalCount = EXCLUSIVE_BONUSES.length;
+  const showPrices = BONUS_PROGRAM_CONFIG.showMonetaryAnchoring;
+  // O total soma só o que já pode ser entregue hoje. Itens "em breve" ficam de fora.
+  const availableBonuses = EXCLUSIVE_BONUSES.filter((b) => b.available);
+  const upcomingBonuses = EXCLUSIVE_BONUSES.filter((b) => !b.available);
+  const totalReference = availableBonuses.reduce((sum, b) => sum + b.referencePriceBrl, 0);
 
   return (
     <section
@@ -94,8 +102,24 @@ export function ExclusiveBonusesSection({
                       {bonus.mainBenefit}
                     </p>
 
+                    {showPrices && (
+                      <p className="mt-2 flex items-baseline gap-1.5">
+                        <span className="sr-only">Valor de referência </span>
+                        <s className="text-xs font-medium text-slate-500 decoration-red-500/80 font-tabular">
+                          {formatBrl(bonus.referencePriceBrl)}
+                        </s>
+                        <span className="sr-only"> por </span>
+                        <span aria-hidden="true" className="text-slate-400 text-xs">
+                          →
+                        </span>
+                        <strong className="font-display text-base font-extrabold text-emerald-700 font-tabular">
+                          R$ 0
+                        </strong>
+                      </p>
+                    )}
+
                     {bonus.available ? (
-                      <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-bold text-emerald-800">
+                      <span className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-bold text-emerald-800">
                         <CheckCircle2
                           className="w-3.5 h-3.5 text-emerald-600 shrink-0"
                           aria-hidden="true"
@@ -103,7 +127,7 @@ export function ExclusiveBonusesSection({
                         Sem custo adicional
                       </span>
                     ) : (
-                      <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-bold text-[#9E4F00]">
+                      <span className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-bold text-[#9E4F00]">
                         <Clock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                         Em desenvolvimento · em breve
                       </span>
@@ -114,6 +138,51 @@ export function ExclusiveBonusesSection({
             </li>
           ))}
         </ul>
+
+        {showPrices && (
+          <Reveal delayMs={120}>
+            <div className="mt-5 rounded-2xl border border-[#FF9500]/40 bg-white/[0.07] p-4 sm:p-5">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <p className="text-sm sm:text-base font-semibold text-white">
+                  Valor total dos bônus disponíveis hoje
+                  <span className="block text-xs font-normal text-white/70 mt-0.5">
+                    Valor de referência estimado pela RR
+                  </span>
+                </p>
+                <p className="flex items-baseline gap-3">
+                  <s className="text-base sm:text-lg font-semibold text-white/60 decoration-red-400 font-tabular">
+                    {formatBrl(totalReference)}
+                  </s>
+                  <span aria-hidden="true" className="text-white/50">→</span>
+                  <strong className="font-display text-2xl sm:text-3xl font-extrabold text-[#FF9500] font-tabular">
+                    R$ 0
+                  </strong>
+                  <span className="text-xs text-white/75">para clientes RR</span>
+                </p>
+              </div>
+
+              {upcomingBonuses.length > 0 && (
+                <p className="mt-3 pt-3 border-t border-white/15 text-xs text-white/75 leading-relaxed">
+                  Em breve, também sem custo:{' '}
+                  {upcomingBonuses.map((b, i) => (
+                    <span key={b.id}>
+                      {i > 0 && ', '}
+                      <strong className="text-white font-semibold">{b.title}</strong>{' '}
+                      (valor de referência {formatBrl(b.referencePriceBrl)})
+                    </span>
+                  ))}
+                  . O valor será somado ao total no lançamento.
+                </p>
+              )}
+            </div>
+          </Reveal>
+        )}
+
+        <p className="mt-3 text-[11px] text-white/60 leading-relaxed">
+          Benefícios incluídos ao emitir passagem aérea com a RR, conforme as
+          condições confirmadas na cotação. Valores de referência estimados
+          pela RR para conteúdos e serviços equivalentes.
+        </p>
       </div>
     </section>
   );

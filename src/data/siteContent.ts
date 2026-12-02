@@ -478,10 +478,12 @@ export const DIFFERENTIALS = [
 
 export const BONUS_PROGRAM_CONFIG = {
   /**
-   * Controle interno de ancoragem de preços individuais.
-   * Mantenha false na versão pública até que os valores individuais sejam validados pela agência.
+   * Controle de ancoragem de preços individuais (valor de referência riscado -> R$ 0).
+   * Valores validados pela agência em 02/12/2026. Mude para false para ocultar.
+   * O total só soma bônus com `available: true`; ao lançar o app, basta trocar
+   * o `available` dele para true e o total passa a incluir os R$ 97,00 automaticamente.
    */
-  showMonetaryAnchoring: false,
+  showMonetaryAnchoring: true,
 } as const;
 
 export const EXCLUSIVE_BONUSES: ExclusiveBonusItem[] = [
