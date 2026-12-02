@@ -20,19 +20,19 @@ export function CredibilityStrip() {
   return (
     <section
       aria-label="Pilares de confiança da RR Agência de Viagem"
-      className="py-10 sm:py-14 px-4 sm:px-6"
+      className="py-6 sm:py-10 px-4 sm:px-6"
     >
       <div className="max-w-[1140px] mx-auto">
         <Reveal>
         {/* Faixa unificada com divisórias finas — contraste visual com as grades abaixo */}
         <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-slate-200/75">
+          <div className="grid grid-cols-2 lg:grid-cols-5 gap-px bg-slate-200/75">
             {CREDIBILITY_PILLARS.map((pillar, idx) => {
               const Icon = PILLAR_ICONS[idx] || ShieldCheck;
               return (
                 <div
                   key={pillar.id}
-                  className="p-5 flex items-start gap-3 transition-colors duration-200 hover:bg-[#F3F5F6]/50"
+                  className="bg-white p-3.5 sm:p-5 flex items-start gap-2.5 sm:gap-3 transition-colors duration-200 hover:bg-[#F3F5F6] last:col-span-2 lg:last:col-span-1"
                 >
                   <span className="w-9 h-9 rounded-lg bg-[#052858]/6 flex items-center justify-center shrink-0">
                     <Icon className="w-4 h-4 text-[#FF9500]" aria-hidden="true" />

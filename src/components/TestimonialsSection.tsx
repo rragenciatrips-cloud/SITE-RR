@@ -176,7 +176,7 @@ export function TestimonialsSection({
     <section
       id="depoimentos"
       aria-labelledby="testimonials-heading"
-      className="py-16 sm:py-22 px-4 sm:px-6 bg-white border-y border-slate-200/70 scroll-mt-20"
+      className="py-12 sm:py-16 px-4 sm:px-6 bg-white border-y border-slate-200/70 scroll-mt-20"
     >
       <div className="max-w-[1140px] mx-auto">
         <Reveal>

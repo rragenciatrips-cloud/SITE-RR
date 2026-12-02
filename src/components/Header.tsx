@@ -9,9 +9,9 @@ interface HeaderProps {
 
 const NAV_LINKS = [
   { label: 'Economia', href: '#economia-comprovada' },
-  { label: 'Benefícios', href: '#beneficios' },
   { label: 'Depoimentos', href: '#depoimentos' },
   { label: 'Destinos', href: '#destinos' },
+  { label: 'Benefícios', href: '#beneficios' },
   { label: 'Segurança', href: '#credibilidade' },
   { label: 'Sobre nós', href: '#sobre-nos' },
 ];
@@ -88,10 +88,9 @@ export function Header({ onRequestQuote }: HeaderProps) {
           <button
             type="button"
             onClick={handleQuoteClick}
-            className="inline-flex items-center justify-center px-3 sm:px-5 py-2 sm:py-2.5 min-h-[40px] sm:min-h-[42px] rounded-xl bg-[#FF9500] hover:bg-[#E58600] text-[#052858] font-display font-semibold text-xs sm:text-sm tracking-tight transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#052858]"
+            className="hidden sm:inline-flex items-center justify-center px-3 sm:px-5 py-2 sm:py-2.5 min-h-[40px] sm:min-h-[42px] rounded-xl bg-[#FF9500] hover:bg-[#E58600] text-[#052858] font-display font-semibold text-xs sm:text-sm tracking-tight transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#052858]"
           >
-            <span className="sm:hidden">Cotação</span>
-            <span className="hidden sm:inline">Solicitar Cotação</span>
+            <span>Solicitar Cotação</span>
           </button>
 
           <button

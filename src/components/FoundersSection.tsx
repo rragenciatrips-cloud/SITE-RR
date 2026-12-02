@@ -11,15 +11,15 @@ export function FoundersSection() {
     <section
       id="sobre-nos"
       aria-labelledby="founders-heading"
-      className="py-16 sm:py-22 px-4 sm:px-6 bg-white border-y border-slate-200/70 scroll-mt-20"
+      className="py-12 sm:py-16 px-4 sm:px-6 bg-white border-y border-slate-200/70 scroll-mt-20"
     >
-      <div className="max-w-[1140px] mx-auto space-y-12">
+      <div className="max-w-[1140px] mx-auto space-y-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Composição fotográfica equilibrada */}
           <div className="lg:col-span-6">
             <Reveal>
-              <div className="relative pb-2">
-                <div className="relative w-full sm:w-[92%] aspect-[4/3] rounded-3xl overflow-hidden bg-[#052858] border-4 border-[#F3F5F6] shadow-xl">
+              <div className="relative">
+                <div className="relative w-full aspect-[4/3] rounded-3xl overflow-hidden bg-[#052858] border-4 border-[#F3F5F6] shadow-xl">
                   <img
                     src={founderPhotos.couple}
                     alt="Vinícius Moura e Nara Soares Rocha, fundadores da RR Agência de Viagem, em sala VIP de aeroporto"
@@ -31,7 +31,7 @@ export function FoundersSection() {
                     aria-hidden="true"
                     className="absolute inset-0 bg-gradient-to-t from-[#052858]/90 via-[#052858]/15 to-transparent"
                   />
-                  <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6 pb-10 sm:pb-12 text-white">
+                  <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6 text-white">
                     <p className="text-xs font-semibold uppercase tracking-wider text-[#FF9500]">
                       Atendimento humano de verdade
                     </p>
@@ -41,47 +41,6 @@ export function FoundersSection() {
                   </div>
                 </div>
 
-                <div className="relative -mt-8 sm:-mt-10 pl-3 sm:pl-10 grid grid-cols-2 gap-3.5 sm:gap-4 z-10">
-                  <figure className="rounded-2xl bg-[#F3F5F6] border-2 border-white shadow-lg overflow-hidden flex flex-col">
-                    <div className="aspect-[4/3] w-full overflow-hidden bg-[#052858]">
-                      <img
-                        src={founderPhotos.vinicius}
-                        alt="Vinícius Moura, fundador da RR Agência de Viagem, em embarque no Plaza Premium Lounge"
-                        loading="lazy"
-                        referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover object-[center_18%] transition-transform duration-500 hover:scale-105"
-                      />
-                    </div>
-                    <figcaption className="p-3.5 bg-white">
-                      <p className="font-display text-sm font-bold text-[#052858] leading-tight">
-                        Vinícius Moura
-                      </p>
-                      <p className="text-xs text-slate-600 mt-0.5 leading-snug">
-                        Especialista em Milhas · Método Passagem 90
-                      </p>
-                    </figcaption>
-                  </figure>
-
-                  <figure className="rounded-2xl bg-[#F3F5F6] border-2 border-white shadow-lg overflow-hidden flex flex-col">
-                    <div className="aspect-[4/3] w-full overflow-hidden bg-[#052858]">
-                      <img
-                        src={founderPhotos.nara}
-                        alt="Nara Soares Rocha, responsável empresarial da RR Agência de Viagem, em destino de praia"
-                        loading="lazy"
-                        referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover object-[58%_25%] transition-transform duration-500 hover:scale-105"
-                      />
-                    </div>
-                    <figcaption className="p-3.5 bg-white">
-                      <p className="font-display text-sm font-bold text-[#052858] leading-tight">
-                        Nara Soares Rocha
-                      </p>
-                      <p className="text-xs text-slate-600 mt-0.5 leading-snug">
-                        Gestão Empresarial & Atendimento
-                      </p>
-                    </figcaption>
-                  </figure>
-                </div>
               </div>
             </Reveal>
           </div>
@@ -106,8 +65,8 @@ export function FoundersSection() {
                 a própria viagem.
               </p>
 
-              <div className="mt-6 space-y-4">
-                <div className="p-5 sm:p-6 rounded-2xl bg-[#F3F5F6] border border-slate-200/80">
+              <div className="mt-5 space-y-3">
+                <div className="p-4 sm:p-5 rounded-2xl bg-[#F3F5F6] border border-slate-200/80">
                   <div className="flex items-center gap-2.5 mb-2">
                     <Award className="w-4 h-4 text-[#FF9500] shrink-0" aria-hidden="true" />
                     <h3 className="font-display text-base sm:text-lg font-bold text-[#052858]">
@@ -123,7 +82,7 @@ export function FoundersSection() {
                   </p>
                 </div>
 
-                <div className="p-5 sm:p-6 rounded-2xl bg-[#F3F5F6] border border-slate-200/80">
+                <div className="p-4 sm:p-5 rounded-2xl bg-[#F3F5F6] border border-slate-200/80">
                   <div className="flex items-center gap-2.5 mb-2">
                     <HeartHandshake className="w-4 h-4 text-[#FF9500] shrink-0" aria-hidden="true" />
                     <h3 className="font-display text-base sm:text-lg font-bold text-[#052858]">

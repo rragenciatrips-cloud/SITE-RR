@@ -7,8 +7,7 @@ import { TestimonialsSection } from './components/TestimonialsSection';
 import { ExclusiveBonusesSection } from './components/ExclusiveBonusesSection';
 import { ProvenSavingsSection } from './components/ProvenSavingsSection';
 import { DestinationsSection } from './components/DestinationsSection';
-import { ServicesSection } from './components/ServicesSection';
-import { SmartSearchDifferentialsSection } from './components/SmartSearchDifferentialsSection';
+import { WhyRRSection } from './components/WhyRRSection';
 import { HowItWorksSection } from './components/HowItWorksSection';
 import { CredibilitySecuritySection } from './components/CredibilitySecuritySection';
 import { FoundersSection } from './components/FoundersSection';
@@ -80,13 +79,15 @@ export default function App() {
         />
         <CredibilityStrip />
         <ProvenSavingsSection onRequestQuote={scrollToQuoteForm} />
-        <ExclusiveBonusesSection onRequestQuote={scrollToQuoteForm} />
         <TestimonialsSection />
-        <DestinationsSection onSelectDestination={handleSelectDestination} />
-        <ServicesSection onSelectService={handleSelectService} />
-        <SmartSearchDifferentialsSection onRequestQuote={scrollToQuoteForm} />
         <HowItWorksSection onRequestQuote={scrollToQuoteForm} />
-        <CredibilitySecuritySection onRequestQuote={scrollToQuoteForm} />
+        <WhyRRSection
+          onRequestQuote={scrollToQuoteForm}
+          onSelectService={handleSelectService}
+        />
+        <DestinationsSection onSelectDestination={handleSelectDestination} />
+        <ExclusiveBonusesSection onRequestQuote={scrollToQuoteForm} />
+        <CredibilitySecuritySection />
         <FoundersSection />
         <FaqSection />
         <FinalCtaSection onRequestQuote={scrollToQuoteForm} />

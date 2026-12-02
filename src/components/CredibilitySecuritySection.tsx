@@ -3,12 +3,10 @@ import {
   ShieldCheck,
   LockKeyhole,
   FileText,
-  UserCheck,
   Copy,
   Check,
   ExternalLink,
   FileCheck2,
-  ArrowRight,
   Building2,
   FileBadge2,
   MapPin,
@@ -17,7 +15,6 @@ import {
   Instagram,
   Mail,
   AlertTriangle,
-  Newspaper,
 } from 'lucide-react';
 import {
   FRAUD_ALERT_SIGNS,
@@ -25,11 +22,6 @@ import {
   SITE_CONFIG,
 } from '../data/siteContent';
 import { Reveal } from './Reveal';
-import { trackEvent } from '../utils/tracking';
-
-interface CredibilitySecuritySectionProps {
-  onRequestQuote: (origin: string) => void;
-}
 
 const TRUST_PRACTICES = [
   {
@@ -44,17 +36,9 @@ const TRUST_PRACTICES = [
     description:
       'Apresentamos valor total, franquia de bagagem, formas de pagamento e regras de alteração antes de você decidir.',
   },
-  {
-    icon: UserCheck,
-    title: 'Responsáveis identificáveis',
-    description:
-      'Você sabe com quem fala: Vinícius Moura, Nara Soares Rocha e equipe no WhatsApp oficial (62) 98401-7847.',
-  },
 ] as const;
 
-export function CredibilitySecuritySection({
-  onRequestQuote,
-}: CredibilitySecuritySectionProps) {
+export function CredibilitySecuritySection() {
   const { company, officialDocs } = SITE_CONFIG;
   const [cnpjCopied, setCnpjCopied] = useState(false);
 
@@ -72,9 +56,9 @@ export function CredibilitySecuritySection({
     <section
       id="credibilidade"
       aria-labelledby="credibility-security-heading"
-      className="py-16 sm:py-22 px-4 sm:px-6 bg-[#F3F5F6] scroll-mt-20"
+      className="py-12 sm:py-16 px-4 sm:px-6 bg-[#F3F5F6] scroll-mt-20"
     >
-      <div className="max-w-[1140px] mx-auto space-y-10">
+      <div className="max-w-[1140px] mx-auto space-y-6 sm:space-y-8">
         {/* Cabeçalho principal de segurança e procedência */}
         <Reveal>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
@@ -96,20 +80,6 @@ export function CredibilitySecuritySection({
               </p>
             </div>
 
-            <button
-              type="button"
-              onClick={() => {
-                trackEvent('cta_click', { origin: 'credibility_security_cta' });
-                onRequestQuote('credibilidade_seguranca');
-              }}
-              className="group w-full lg:w-auto inline-flex items-center justify-center gap-2.5 px-5 sm:px-6 py-3.5 min-h-[48px] rounded-xl bg-[#FF9500] hover:bg-[#E58600] text-[#052858] font-display font-bold text-xs sm:text-sm tracking-tight transition-all duration-200 hover:-translate-y-0.5 cursor-pointer lg:whitespace-nowrap text-center shrink-0 shadow-sm"
-            >
-              <span>SOLICITAR COTAÇÃO TRANSPARENTE</span>
-              <ArrowRight
-                className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
-                aria-hidden="true"
-              />
-            </button>
           </div>
         </Reveal>
 
@@ -354,49 +324,28 @@ export function CredibilitySecuritySection({
                     </li>
                   ))}
                 </ul>
+
               </div>
             </div>
           </Reveal>
         </div>
 
-        {/* Bloco 2: Referências jornalísticas verificáveis */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <p className="text-xs sm:text-sm text-slate-600 text-center leading-relaxed">
+          Quer saber mais sobre golpes em viagens? Leia as reportagens:{' '}
           {NEWS_REFERENCES.map((article, idx) => (
-            <Reveal key={article.id} delayMs={idx * 60}>
-              <article className="h-full rounded-2xl bg-white border border-slate-200/90 p-5 sm:p-6 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between gap-3 text-xs text-slate-600 mb-2">
-                    <span className="inline-flex items-center gap-1.5 font-semibold text-[#052858] uppercase tracking-wider">
-                      <Newspaper className="w-3.5 h-3.5 text-[#FF9500]" aria-hidden="true" />
-                      <span>{article.source}</span>
-                    </span>
-                    <span>{article.topic}</span>
-                  </div>
-
-                  <h3 className="font-display text-base sm:text-lg font-bold text-[#052858] leading-snug">
-                    {article.headline}
-                  </h3>
-
-                  <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
-                    {article.summary}
-                  </p>
-                </div>
-
-                <div className="mt-4 pt-3 border-t border-slate-100">
-                  <a
-                    href={article.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-display font-semibold text-[#052858] hover:text-[#9E4F00] transition-colors"
-                  >
-                    <span>Ler matéria completa na fonte original</span>
-                    <ExternalLink className="w-3.5 h-3.5 text-[#FF9500]" aria-hidden="true" />
-                  </a>
-                </div>
-              </article>
-            </Reveal>
+            <span key={article.id}>
+              {idx > 0 && ' · '}
+              <a
+                href={article.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-[#052858] underline underline-offset-4 decoration-[#FF9500]/70 hover:text-[#9E4F00] transition-colors"
+              >
+                {article.source}
+              </a>
+            </span>
           ))}
-        </div>
+        </p>
       </div>
     </section>
   );

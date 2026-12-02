@@ -24,11 +24,11 @@ export function HowItWorksSection({ onRequestQuote }: HowItWorksSectionProps) {
     <section
       id="como-funciona"
       aria-labelledby="how-it-works-heading"
-      className="py-16 sm:py-22 px-4 sm:px-6 bg-white border-b border-slate-200/70 scroll-mt-20"
+      className="py-12 sm:py-16 px-4 sm:px-6 bg-white border-b border-slate-200/70 scroll-mt-20"
     >
       <div className="max-w-[1140px] mx-auto">
         <Reveal>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-10">
             <div className="max-w-xl">
               <p className="text-xs font-semibold uppercase tracking-wider text-[#9E4F00] mb-2">
                 Processo simples e transparente
@@ -99,7 +99,7 @@ export function HowItWorksSection({ onRequestQuote }: HowItWorksSectionProps) {
 
         {/* Acompanhamento da RR em 3 momentos (separado dos 5 bônus entregáveis) */}
         <Reveal delayMs={120}>
-          <div className="mt-12 rounded-2xl bg-[#F3F5F6] border border-slate-200/80 p-5 sm:p-6">
+          <div className="mt-8 rounded-2xl bg-[#F3F5F6] border border-slate-200/80 p-5 sm:p-6">
             <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#9E4F00] mb-4">
               <ShieldCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>Acompanhamento completo da sua jornada</span>
@@ -137,7 +137,7 @@ export function HowItWorksSection({ onRequestQuote }: HowItWorksSectionProps) {
         </Reveal>
 
         <Reveal delayMs={140}>
-          <div className="mt-10 pt-8 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="mt-8 pt-6 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <p className="text-sm text-slate-600">
               Pronto para dar o primeiro passo? Nossa equipe responde direto no WhatsApp.
             </p>

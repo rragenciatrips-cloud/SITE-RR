@@ -12,7 +12,7 @@ export function FaqSection() {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="py-16 sm:py-22 px-4 sm:px-6 bg-[#F3F5F6] scroll-mt-20"
+      className="py-12 sm:py-16 px-4 sm:px-6 bg-[#F3F5F6] scroll-mt-20"
     >
       <div className="max-w-[1140px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
         <div className="lg:col-span-4 lg:sticky lg:top-24">

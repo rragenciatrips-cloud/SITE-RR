@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { SITE_CONFIG } from '../data/siteContent';
@@ -7,11 +8,46 @@ interface MobileStickyBarProps {
   onRequestQuote: (origin: string) => void;
 }
 
+/**
+ * Barra fixa do celular. Só aparece depois que o hero e o formulário saem da tela:
+ * enquanto eles estão visíveis, o botão da própria página já faz esse trabalho,
+ * e a barra só duplicaria o chamado (e tampava o formulário).
+ */
 export function MobileStickyBar({ onRequestQuote }: MobileStickyBarProps) {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const targets = ['inicio', 'cotacao']
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    if (targets.length === 0 || typeof IntersectionObserver === 'undefined') {
+      setVisible(true);
+      return;
+    }
+
+    const inView = new Map<Element, boolean>();
+    targets.forEach((el) => inView.set(el, false));
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => inView.set(entry.target, entry.isIntersecting));
+        setVisible(!Array.from(inView.values()).some(Boolean));
+      },
+      { threshold: 0.15 }
+    );
+
+    targets.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <div
       aria-label="Atalhos rápidos de cotação no celular"
-      className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/96 backdrop-blur-md border-t border-slate-200/90 shadow-[0_-6px_20px_rgba(5,40,88,0.12)] px-3 py-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))]"
+      inert={!visible}
+      className={`md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/96 backdrop-blur-md border-t border-slate-200/90 shadow-[0_-6px_20px_rgba(5,40,88,0.12)] px-3 py-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] transition-transform duration-300 ease-out motion-reduce:transition-none ${
+        visible ? 'translate-y-0' : 'translate-y-full pointer-events-none'
+      }`}
     >
       <div className="max-w-[540px] mx-auto flex items-center gap-2.5">
         <button

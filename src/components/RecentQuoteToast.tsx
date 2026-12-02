@@ -183,7 +183,7 @@ export function RecentQuoteToast({ onSelectDestination }: RecentQuoteToastProps)
     <aside
       aria-live="polite"
       aria-label="Movimentação recente de cotações"
-      className={`fixed bottom-[4.75rem] left-3 right-3 sm:right-auto md:bottom-6 md:left-6 z-30 max-w-[342px] pointer-events-none ${
+      className={`hidden md:block fixed md:bottom-6 md:left-6 z-30 max-w-[342px] pointer-events-none ${
         reducedMotion
           ? visible
             ? 'opacity-100'

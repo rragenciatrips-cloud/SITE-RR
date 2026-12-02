@@ -19,11 +19,11 @@ export function DestinationsSection({
     <section
       id="destinos"
       aria-labelledby="destinations-heading"
-      className="py-16 sm:py-22 px-4 sm:px-6 bg-[#F3F5F6] scroll-mt-20"
+      className="py-12 sm:py-16 px-4 sm:px-6 bg-[#F3F5F6] scroll-mt-20"
     >
       <div className="max-w-[1140px] mx-auto">
         <Reveal>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 md:gap-5 mb-6 sm:mb-8">
             <div className="max-w-2xl">
               <p className="text-xs font-semibold uppercase tracking-wider text-[#9E4F00] mb-2">
                 Inspiração para a próxima viagem
@@ -56,12 +56,22 @@ export function DestinationsSection({
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+          // Celular: carrossel horizontal (arrastar). A partir de sm: grade normal.
+          <div
+            role="region"
+            aria-label="Destinos mais procurados"
+            tabIndex={0}
+            className="flex gap-3.5 overflow-x-auto no-scrollbar snap-x snap-mandatory -mx-4 px-4 pb-2 sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-5 sm:overflow-visible focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#052858] rounded-xl"
+          >
             {FEATURED_DESTINATIONS.map((dest, idx) => (
-              <Reveal key={dest.id} delayMs={idx * 55}>
+              <Reveal
+                key={dest.id}
+                delayMs={idx * 55}
+                className="snap-start shrink-0 w-[74%] min-[480px]:w-[46%] sm:w-auto"
+              >
                 <article className="group h-full bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs hover:shadow-xl hover:shadow-[#052858]/10 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between">
                   <div>
-                    <div className="relative aspect-[4/3] overflow-hidden bg-slate-200">
+                    <div className="relative aspect-[16/10] overflow-hidden bg-slate-200">
                       <SkeletonImage
                         src={dest.image}
                         alt={dest.alt}
@@ -81,18 +91,18 @@ export function DestinationsSection({
                       </div>
                     </div>
 
-                    <div className="p-5">
+                    <div className="p-4">
                       <p className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600">
                         <MapPin className="w-3.5 h-3.5 text-[#FF9500] shrink-0" aria-hidden="true" />
                         <span>{dest.region}</span>
                       </p>
-                      <p className="text-sm text-slate-700 mt-2 leading-relaxed">
+                      <p className="text-sm text-slate-700 mt-1.5 leading-snug line-clamp-3">
                         {dest.tagline}
                       </p>
                     </div>
                   </div>
 
-                  <div className="px-5 pb-5 pt-2">
+                  <div className="px-4 pb-4 pt-1">
                     <button
                       type="button"
                       onClick={() => {
