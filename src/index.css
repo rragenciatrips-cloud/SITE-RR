@@ -1,0 +1,341 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Poppins', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --rr-navy: #052858;
+    --rr-navy-deep: #031B3D;
+    --rr-orange: #FF9500;
+    --rr-orange-dark: #9E4F00;
+    --rr-ice: #F3F5F6;
+    --rr-white: #FFFFFF;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--rr-ice);
+    color: var(--rr-navy);
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes heroPlaneFly {
+  0% {
+    transform: translate3d(0%, 84px, 0);
+    opacity: 0;
+  }
+  4% {
+    transform: translate3d(8%, 68px, 0);
+    opacity: 1;
+  }
+  16% {
+    transform: translate3d(32%, 34px, 0);
+    opacity: 1;
+  }
+  28% {
+    transform: translate3d(56%, 14px, 0);
+    opacity: 1;
+  }
+  40% {
+    transform: translate3d(80%, 38px, 0);
+    opacity: 1;
+  }
+  48% {
+    transform: translate3d(calc(100% + 310px), 84px, 0);
+    opacity: 1;
+  }
+  51% {
+    transform: translate3d(calc(100% + 310px), 84px, 0);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(0%, 84px, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes heroPlanePitch {
+  0% {
+    transform: rotate(-12deg);
+  }
+  16% {
+    transform: rotate(-8deg);
+  }
+  28% {
+    transform: rotate(0deg);
+  }
+  40% {
+    transform: rotate(8deg);
+  }
+  48% {
+    transform: rotate(12deg);
+  }
+  100% {
+    transform: rotate(-12deg);
+  }
+}
+
+@keyframes heroPlane2Fly {
+  0%, 44% {
+    transform: translate3d(calc(100% + 40px), 82%, 0);
+    opacity: 0;
+  }
+  48% {
+    transform: translate3d(92%, 76%, 0);
+    opacity: 0.95;
+  }
+  62% {
+    transform: translate3d(62%, 56%, 0);
+    opacity: 0.95;
+  }
+  76% {
+    transform: translate3d(32%, 35%, 0);
+    opacity: 0.95;
+  }
+  92% {
+    transform: translate3d(-10%, 14%, 0);
+    opacity: 0.95;
+  }
+  96% {
+    transform: translate3d(-320px, 8%, 0);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(calc(100% + 40px), 82%, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes heroPlane2Pitch {
+  0%, 44% {
+    transform: rotate(16deg);
+  }
+  62% {
+    transform: rotate(21deg);
+  }
+  76% {
+    transform: rotate(23deg);
+  }
+  96%, 100% {
+    transform: rotate(17deg);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 7s ease-out forwards;
+}
+
+.animate-float-slow {
+  animation: gentleFloat 5s ease-in-out infinite;
+}
+
+.animate-hero-plane-flight {
+  animation: heroPlaneFly 18s linear infinite;
+}
+
+.animate-hero-plane-pitch {
+  animation: heroPlanePitch 18s linear infinite;
+}
+
+.animate-hero-plane2-flight {
+  animation: heroPlane2Fly 18s linear infinite;
+}
+
+.animate-hero-plane2-pitch {
+  animation: heroPlane2Pitch 18s linear infinite;
+}
+
+.scroll-reveal {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition:
+    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@keyframes whatsappPopIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.78);
+  }
+  70% {
+    opacity: 1;
+    transform: translate3d(0, -2px, 0) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-whatsapp-pop-in {
+  animation: whatsappPopIn 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes whatsappPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.16);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.16);
+    opacity: 0;
+  }
+}
+
+@keyframes whatsappTooltipIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-whatsapp-pulse {
+  animation: whatsappPulse 2.6s ease-out infinite;
+}
+
+.animate-whatsapp-tooltip-in {
+  animation: whatsappTooltipIn 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes fieldValidPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.14);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-field-valid-pop {
+  animation: fieldValidPop 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes skeletonShimmer {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.skeleton-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translate3d(-100%, 0, 0);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 100%
+  );
+  animation: skeletonShimmer 1.45s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Respeito rigoroso à preferência de movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-ken-burns,
+  .animate-float-slow,
+  .animate-hero-plane-flight,
+  .animate-hero-plane-pitch,
+  .animate-hero-plane2-flight,
+  .animate-hero-plane2-pitch,
+  .animate-whatsapp-pop-in,
+  .animate-whatsapp-pulse,
+  .animate-whatsapp-tooltip-in,
+  .animate-field-valid-pop {
+    animation: none !important;
+  }
+
+  .skeleton-shimmer::after {
+    animation: none !important;
+    display: none;
+  }
+
+  .scroll-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
