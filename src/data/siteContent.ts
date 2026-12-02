@@ -83,6 +83,8 @@ export interface SavingsCase {
   savingsPercent: string;
   searchDate: string;
   insightNote?: string;
+  /** Nota de transparência sobre como a simulação foi feita (ex.: categoria da conta usada). */
+  transparencyNote?: string;
   applicableBenefits: string[];
   evidenceLabel?: string;
   evidenceUrl?: string;
@@ -297,6 +299,8 @@ export const SAVINGS_CASES: SavingsCase[] = [
     searchDate: '01/12/2026',
     insightNote:
       'Normalmente, comprar direto na companhia aérea sai mais barato do que em agências comuns, que apenas revendem a tarifa com margem. Com pesquisa estratégica em milhas, os mesmos voos diretos chegam a custar menos de um terço do valor final.',
+    transparencyNote:
+      'Transparência: esta simulação foi feita em uma conta categoria Safira do programa de fidelidade. Para clientes de outras categorias, ou sem categoria, a diferença de valor tende a ser pequena e o resultado fica bem próximo deste.',
     applicableBenefits: [
       'Roteiro personalizado para os dias em Maceió',
       'Auxílio no check-in e envio do cartão de embarque no WhatsApp',

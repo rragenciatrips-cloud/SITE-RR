@@ -410,6 +410,18 @@ export function ProvenSavingsSection({
                             </div>
                           )}
 
+                          {item.transparencyNote && (
+                            <div className="mt-3 rounded-xl bg-amber-50 border border-amber-200/80 p-3.5 flex items-start gap-2.5">
+                              <Info
+                                className="w-4 h-4 text-[#9E4F00] shrink-0 mt-0.5"
+                                aria-hidden="true"
+                              />
+                              <p className="text-xs sm:text-sm text-slate-800 leading-relaxed">
+                                {item.transparencyNote}
+                              </p>
+                            </div>
+                          )}
+
                           {item.applicableBenefits.length > 0 && (
                             <div className="mt-4">
                               <p className="text-xs font-semibold text-[#052858] mb-2">
