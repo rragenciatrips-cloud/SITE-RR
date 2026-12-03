@@ -76,11 +76,20 @@ export function ExclusiveBonusesSection({
           </div>
         </Reveal>
 
-        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
+        <ul className="grid grid-cols-2 lg:grid-cols-5 gap-2.5 sm:gap-4">
           {EXCLUSIVE_BONUSES.map((bonus, idx) => (
-            <li key={bonus.id}>
+            <li
+              key={bonus.id}
+              className={bonus.isFeaturedApp ? 'col-span-2 lg:col-span-1' : ''}
+            >
               <Reveal delayMs={idx * 45} className="h-full">
-                <article className="h-full rounded-2xl bg-white text-[#052858] p-4 flex lg:flex-col items-center lg:items-start gap-3.5 lg:gap-3 shadow-md">
+                <article
+                  className={`h-full rounded-2xl bg-white text-[#052858] p-3.5 sm:p-4 flex gap-3 shadow-md ${
+                    bonus.isFeaturedApp
+                      ? 'flex-row items-center lg:flex-col lg:items-start'
+                      : 'flex-col items-start'
+                  }`}
+                >
                   <img
                     src={bonus.imageUrl}
                     alt={bonus.imageAlt}
@@ -88,7 +97,7 @@ export function ExclusiveBonusesSection({
                     height={80}
                     loading="lazy"
                     decoding="async"
-                    className="w-16 h-16 lg:w-[72px] lg:h-[72px] object-contain shrink-0 drop-shadow-[0_8px_12px_rgba(5,40,88,0.12)]"
+                    className="w-14 h-14 sm:w-16 sm:h-16 lg:w-[72px] lg:h-[72px] object-contain shrink-0 drop-shadow-[0_8px_12px_rgba(5,40,88,0.12)]"
                   />
 
                   <div className="min-w-0">
@@ -98,7 +107,11 @@ export function ExclusiveBonusesSection({
                     <h3 className="font-display text-sm font-bold text-[#052858] leading-snug mt-0.5">
                       {bonus.title}
                     </h3>
-                    <p className="text-xs text-slate-600 mt-1 leading-snug">
+                    <p
+                      className={`text-xs text-slate-600 mt-1 leading-snug ${
+                        bonus.isFeaturedApp ? '' : 'hidden sm:block'
+                      }`}
+                    >
                       {bonus.mainBenefit}
                     </p>
 
@@ -119,7 +132,7 @@ export function ExclusiveBonusesSection({
                     )}
 
                     {bonus.available ? (
-                      <span className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-bold text-emerald-800">
+                      <span className="mt-1.5 hidden sm:inline-flex items-center gap-1 text-[11px] font-bold text-emerald-800">
                         <CheckCircle2
                           className="w-3.5 h-3.5 text-emerald-600 shrink-0"
                           aria-hidden="true"
@@ -144,9 +157,9 @@ export function ExclusiveBonusesSection({
             <div className="mt-5 rounded-2xl border border-[#FF9500]/40 bg-white/[0.07] p-4 sm:p-5">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <p className="text-sm sm:text-base font-semibold text-white">
-                  Valor total dos bônus disponíveis hoje
+                  Valor total dos {availableBonuses.length} bônus
                   <span className="block text-xs font-normal text-white/70 mt-0.5">
-                    Valor de referência estimado pela RR
+                    Valor estimado de referência
                   </span>
                 </p>
                 <p className="flex items-baseline gap-3">

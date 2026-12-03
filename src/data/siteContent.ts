@@ -479,9 +479,8 @@ export const DIFFERENTIALS = [
 export const BONUS_PROGRAM_CONFIG = {
   /**
    * Controle de ancoragem de preços individuais (valor de referência riscado -> R$ 0).
-   * Valores validados pela agência em 02/12/2026. Mude para false para ocultar.
-   * O total só soma bônus com `available: true`; ao lançar o app, basta trocar
-   * o `available` dele para true e o total passa a incluir os R$ 97,00 automaticamente.
+   * Valores validados pela agência em 02/12/2026 (app RR Travel Control liberado). Mude para false para ocultar.
+   * O total soma só bônus com `available: true`.
    */
   showMonetaryAnchoring: true,
 } as const;
@@ -575,8 +574,8 @@ export const EXCLUSIVE_BONUSES: ExclusiveBonusItem[] = [
       'Ilustração 3D de smartphone com o painel financeiro do aplicativo RR Travel Control, gráficos e moedas',
     referencePriceBrl: 97.0,
     clientPriceBrl: 0,
-    available: false,
-    availabilityLabel: 'EM DESENVOLVIMENTO · EM BREVE',
+    available: true,
+    availabilityLabel: 'INCLUÍDO SEM CUSTO ADICIONAL',
     isFeaturedApp: true,
   },
 ];
