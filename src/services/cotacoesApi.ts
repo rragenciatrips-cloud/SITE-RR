@@ -58,7 +58,7 @@ export interface CotacaoSubmitResult {
 const DEFAULT_SUPABASE_URL = 'https://bvrgmyrrevkzatfetzoh.supabase.co';
 const DEFAULT_SUPABASE_KEY = 'sb_publishable_E-BhORD-XsHsuSEYjFuXpw_Avq5Fv7Q';
 
-function getSupabaseConfig() {
+export function getSupabaseConfig() {
   const envUrl = import.meta.env?.VITE_SUPABASE_URL?.trim();
   const envKey = import.meta.env?.VITE_SUPABASE_ANON_KEY?.trim();
 

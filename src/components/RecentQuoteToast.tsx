@@ -1,72 +1,70 @@
 import { useEffect, useRef, useState } from 'react';
 import { PlaneTakeoff, X } from 'lucide-react';
-import {
-  RECENT_QUOTE_NOTIFICATIONS,
-  type RecentQuoteNotification,
-} from '../data/siteContent';
+import { buildActivityEvents, type ActivityEvent } from '../data/atividade';
+import { fetchPublicActivity } from '../services/atividadeApi';
 import { trackEvent } from '../utils/tracking';
 
 interface RecentQuoteToastProps {
   onSelectDestination?: (destinationName: string, defaultService: string) => void;
 }
 
-const INITIAL_DELAY_MS = 14000;
-const DISPLAY_DURATION_MS = 6500;
-const MIN_PAUSE_MS = 45000;
-const MAX_PAUSE_MS = 65000;
+const INITIAL_DELAY_MS = 12000;
+const DISPLAY_DURATION_MS = 6000;
+const MIN_PAUSE_MS = 50000;
+const MAX_PAUSE_MS = 70000;
 
-const TIME_SEQUENCE = [
-  'Realizado há 1 hora',
-  'Realizado há 30 minutos',
-  'Realizado há 5 minutos',
-  'Realizada agora',
-] as const;
+/** Ritmo: 2 cotações para cada venda fechada. */
+const PATTERN: Array<'cotacao' | 'venda'> = ['cotacao', 'cotacao', 'venda'];
 
-const GOIANIA_ITEMS = RECENT_QUOTE_NOTIFICATIONS.filter(
-  (item) => item.originCity === 'Goiânia'
-);
-const OTHER_ORIGIN_ITEMS = RECENT_QUOTE_NOTIFICATIONS.filter(
-  (item) => item.originCity !== 'Goiânia'
-);
-
-function pickNextNotification(
-  previousItem: RecentQuoteNotification | null
-): RecentQuoteNotification {
-  const previousWasNonGoiania =
-    previousItem !== null && previousItem.originCity !== 'Goiânia';
-
-  // Mantém Goiânia como origem principal (~75% das exibições) e evita duas origens externas seguidas
-  const shouldUseOtherOrigin =
-    OTHER_ORIGIN_ITEMS.length > 0 &&
-    previousItem !== null &&
-    !previousWasNonGoiania &&
-    Math.random() < 0.28;
-
-  const pool =
-    shouldUseOtherOrigin || GOIANIA_ITEMS.length === 0
-      ? OTHER_ORIGIN_ITEMS
-      : GOIANIA_ITEMS;
-
-  const candidates =
-    pool.length > 1 && previousItem
-      ? pool.filter((item) => item.id !== previousItem.id)
-      : pool;
-
-  const chosenIndex = Math.floor(Math.random() * candidates.length);
-  return candidates[chosenIndex] ?? RECENT_QUOTE_NOTIFICATIONS[0];
+function shuffle<T>(list: T[]): T[] {
+  const copy = [...list];
+  for (let i = copy.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
 }
 
 export function RecentQuoteToast({ onSelectDestination }: RecentQuoteToastProps) {
   const [visible, setVisible] = useState(false);
   const [dismissed, setDismissed] = useState(false);
-  const [currentItem, setCurrentItem] = useState<{
-    notification: RecentQuoteNotification;
-    timeLabel: string;
-  } | null>(null);
+  const [currentItem, setCurrentItem] = useState<ActivityEvent | null>(null);
+  const [events, setEvents] = useState<ActivityEvent[]>([]);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [isQuoteFormActive, setIsQuoteFormActive] = useState(false);
-  const lastItemRef = useRef<RecentQuoteNotification | null>(null);
-  const timeStepRef = useRef<number>(0);
+  const stepRef = useRef<number>(0);
+  const queuesRef = useRef<{ cotacao: ActivityEvent[]; venda: ActivityEvent[] }>({
+    cotacao: [],
+    venda: [],
+  });
+
+  // Busca os registros reais (visão pública, sem dados pessoais). Falhou ou vazio: não mostra nada.
+  useEffect(() => {
+    let cancelled = false;
+    fetchPublicActivity().then((rows) => {
+      if (!cancelled) setEvents(buildActivityEvents(rows));
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const pickNext = (): ActivityEvent | null => {
+    const queues = queuesRef.current;
+    const hasQuotes = events.some((e) => e.kind === 'cotacao');
+    const hasSales = events.some((e) => e.kind === 'venda');
+    if (!hasQuotes && !hasSales) return null;
+
+    let kind = PATTERN[stepRef.current % PATTERN.length];
+    stepRef.current += 1;
+    if (kind === 'venda' && !hasSales) kind = 'cotacao';
+    if (kind === 'cotacao' && !hasQuotes) kind = 'venda';
+
+    if (queues[kind].length === 0) {
+      queues[kind] = shuffle(events.filter((e) => e.kind === kind));
+    }
+    return queues[kind].pop() ?? null;
+  };
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -130,7 +128,7 @@ export function RecentQuoteToast({ onSelectDestination }: RecentQuoteToastProps)
   }, []);
 
   useEffect(() => {
-    if (dismissed || RECENT_QUOTE_NOTIFICATIONS.length === 0) return;
+    if (dismissed || events.length === 0) return;
 
     let showTimer: number | undefined;
     let hideTimer: number | undefined;
@@ -140,17 +138,10 @@ export function RecentQuoteToast({ onSelectDestination }: RecentQuoteToastProps)
       showTimer = window.setTimeout(() => {
         if (cancelled) return;
 
-        const nextNotification = pickNextNotification(lastItemRef.current);
-        lastItemRef.current = nextNotification;
+        const next = pickNext();
+        if (!next) return;
 
-        const timeLabel =
-          TIME_SEQUENCE[timeStepRef.current % TIME_SEQUENCE.length];
-        timeStepRef.current = (timeStepRef.current + 1) % TIME_SEQUENCE.length;
-
-        setCurrentItem({
-          notification: nextNotification,
-          timeLabel,
-        });
+        setCurrentItem(next);
         setVisible(true);
 
         hideTimer = window.setTimeout(() => {
@@ -171,18 +162,25 @@ export function RecentQuoteToast({ onSelectDestination }: RecentQuoteToastProps)
       if (showTimer !== undefined) window.clearTimeout(showTimer);
       if (hideTimer !== undefined) window.clearTimeout(hideTimer);
     };
-  }, [dismissed]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [dismissed, events]);
 
   if (dismissed || !currentItem || isQuoteFormActive) {
     return null;
   }
 
-  const { notification, timeLabel } = currentItem;
+  const isSale = currentItem.kind === 'venda';
+  const message = isSale
+    ? `Venda fechada: passagem de ${currentItem.originCity} para ${currentItem.destinationCity}.`
+    : `Um viajante solicitou cotação de ${currentItem.originCity} para ${currentItem.destinationCity}.`;
+  const defaultService = currentItem.domestic
+    ? 'Passagens aéreas nacionais'
+    : 'Passagens aéreas internacionais';
 
   return (
     <aside
       aria-live="polite"
-      aria-label="Movimentação recente de cotações"
+      aria-label="Movimentação de cotações da RR"
       className={`hidden md:block fixed md:bottom-6 md:left-6 z-30 max-w-[342px] pointer-events-none ${
         reducedMotion
           ? visible
@@ -209,24 +207,21 @@ export function RecentQuoteToast({ onSelectDestination }: RecentQuoteToastProps)
           onClick={() => {
             if (!onSelectDestination) return;
             trackEvent('destination_click', {
-              destination: notification.destination,
+              destination: currentItem.destinationCity,
               origin: 'recent_quote_toast',
             });
-            onSelectDestination(
-              notification.destination,
-              notification.defaultService
-            );
+            onSelectDestination(currentItem.destinationCity, defaultService);
           }}
           className="text-left group cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#052858] rounded-md"
         >
           <p className="text-xs font-medium text-[#052858] leading-snug group-hover:text-[#9E4F00] transition-colors">
-            {notification.message}
+            {message}
           </p>
           <p className="text-[11px] text-slate-500 mt-1 flex items-center gap-1.5">
-            <span>{timeLabel}</span>
+            <span>{isSale ? 'Venda concluída' : 'Cotação solicitada'}</span>
             <span aria-hidden="true">·</span>
             <span className="font-semibold text-[#9E4F00] group-hover:underline">
-              Cotar {notification.destination}
+              Cotar {currentItem.destinationCity}
             </span>
           </p>
         </button>
