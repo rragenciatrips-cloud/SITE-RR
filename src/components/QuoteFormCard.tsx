@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { checkSubmitAllowed, registerSubmit, openLegalDoc } from '../utils/submitGuard';
 import {
   Send,
   Calendar,
@@ -345,6 +346,8 @@ export function QuoteFormCard({
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [honeypot, setHoneypot] = useState('');
+  const mountedAtRef = useRef<number>(Date.now());
+  const [guardMessage, setGuardMessage] = useState('');
   const [origin, setOrigin] = useState('');
   const [destination, setDestination] = useState('');
   const [tripType, setTripType] = useState<'Ida e volta' | 'Somente ida'>('Ida e volta');
@@ -542,7 +545,9 @@ export function QuoteFormCard({
     e.preventDefault();
 
     // Honeypot anti-spam: se preenchido por bot, simula conclusão sem enviar ao CRM
-    if (honeypot.trim() !== '') {
+    // Robôs preenchem tudo em menos de 3 s: simula conclusão sem enviar
+    const tooFast = Date.now() - mountedAtRef.current < 3000;
+    if (honeypot.trim() !== '' || tooFast) {
       setSubmittedPayload({
         whatsappUrl: SITE_CONFIG.whatsappUrl,
         messageText: '',
@@ -999,8 +1004,16 @@ export function QuoteFormCard({
       msg: '',
     };
 
+    const guard = checkSubmitAllowed();
+    if (!guard.ok) {
+      setGuardMessage(guard.message);
+      return;
+    }
+    setGuardMessage('');
+
     setIsSubmitting(true);
     const crmResult = await submitCotacaoToSystem(crmPayload);
+    if (crmResult.ok) registerSubmit();
     setIsSubmitting(false);
 
     trackEvent('quote_submitted', {
@@ -2870,6 +2883,18 @@ export function QuoteFormCard({
                     pagamento após aprovação.
                   </span>
                 </div>
+                <p className="text-[11px] text-slate-500 leading-snug">
+                  Ao enviar, você concorda que a RR use seus dados só para preparar
+                  sua cotação e falar com você, conforme a{' '}
+                  <button
+                    type="button"
+                    onClick={() => openLegalDoc('privacidade')}
+                    className="underline underline-offset-2 hover:text-[#052858] cursor-pointer"
+                  >
+                    Política de privacidade
+                  </button>
+                  .
+                </p>
               </div>
 
               <div className="flex flex-col items-stretch sm:items-end gap-1.5 shrink-0">
@@ -2897,6 +2922,11 @@ export function QuoteFormCard({
                     </span>
                   )}
                 </button>
+                {guardMessage && (
+                  <p role="alert" className="text-xs font-medium text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 leading-snug">
+                    {guardMessage}
+                  </p>
+                )}
                 <a
                   href={SITE_CONFIG.whatsappUrl}
                   target="_blank"

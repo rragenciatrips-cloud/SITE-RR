@@ -10,12 +10,23 @@ import { WhatsAppIcon } from './WhatsAppIcon';
 import { BrandMark } from './BrandMark';
 import { SITE_CONFIG } from '../data/siteContent';
 import { trackEvent } from '../utils/tracking';
+import { OPEN_LEGAL_EVENT } from '../utils/submitGuard';
 
 type LegalDocKey = 'privacidade' | 'termos' | 'comerciais' | null;
 
 export function Footer() {
   const [activeDoc, setActiveDoc] = useState<LegalDocKey>(null);
   const { company, officialDocs } = SITE_CONFIG;
+
+  // Permite abrir os documentos legais a partir de outros pontos do site (ex.: formulário)
+  useEffect(() => {
+    const onOpen = (e: Event) => {
+      const doc = (e as CustomEvent<LegalDocKey>).detail;
+      if (doc === 'privacidade' || doc === 'termos' || doc === 'comerciais') setActiveDoc(doc);
+    };
+    window.addEventListener(OPEN_LEGAL_EVENT, onOpen);
+    return () => window.removeEventListener(OPEN_LEGAL_EVENT, onOpen);
+  }, []);
 
   useEffect(() => {
     if (!activeDoc) return;
@@ -219,19 +230,68 @@ export function Footer() {
               {activeDoc === 'privacidade' && (
                 <>
                   <p>
-                    A {company.tradeName} ({company.legalName}, CNPJ {company.cnpj})
-                    respeita a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).
+                    A {company.tradeName} ({company.legalName}, CNPJ {company.cnpj}) é a
+                    responsável (controladora) pelos dados tratados neste site, em
+                    conformidade com a Lei Geral de Proteção de Dados (Lei nº
+                    13.709/2018).
                   </p>
                   <p>
-                    Os dados informados no formulário de cotação (nome, origem,
-                    destino, datas e composição de passageiros) são utilizados
-                    exclusivamente para preparar sua cotação personalizada e
-                    iniciar o atendimento via WhatsApp.
+                    <strong>Quais dados coletamos:</strong> nome, WhatsApp, e-mail
+                    (quando informado), origem, destino, datas, número e idade dos
+                    passageiros e observações que você escrever no formulário de
+                    cotação.
                   </p>
                   <p>
-                    Não solicitamos CPF, documentos pessoais ou dados bancários
-                    nesta etapa inicial e não compartilhamos seus dados pessoais
-                    com ferramentas de publicidade.
+                    <strong>Para que usamos:</strong> preparar sua cotação
+                    personalizada e falar com você pelo WhatsApp ou e-mail. A base
+                    legal é o seu pedido de cotação (procedimento preliminar a um
+                    contrato) e o seu consentimento ao enviar o formulário.
+                  </p>
+                  <p>
+                    <strong>O que não pedimos:</strong> CPF, documentos pessoais ou
+                    dados bancários nesta etapa. Esses dados só são solicitados
+                    depois, se você aprovar a proposta, e apenas o necessário para
+                    a emissão.
+                  </p>
+                  <p>
+                    <strong>Com quem compartilhamos:</strong> não vendemos seus
+                    dados e não os enviamos a ferramentas de publicidade. Eles ficam
+                    em um sistema de atendimento hospedado em provedor de nuvem
+                    (Supabase). Se você abrir o WhatsApp pelo site, a conversa
+                    passa a seguir as regras do WhatsApp. Companhias aéreas e
+                    fornecedores só recebem os dados dos passageiros no momento da
+                    emissão, quando você contrata.
+                  </p>
+                  <p>
+                    <strong>Avisos de atividade no site:</strong> mostramos
+                    avisos anônimos de cotações e vendas reais da RR, apenas com
+                    cidade de origem e destino. Nenhum nome, telefone ou valor
+                    aparece.
+                  </p>
+                  <p>
+                    <strong>Medição de visitas:</strong> podemos usar ferramentas de
+                    medição para entender quais páginas funcionam melhor. Nome,
+                    telefone, e-mail e observações nunca são enviados a elas.
+                  </p>
+                  <p>
+                    <strong>Por quanto tempo:</strong> guardamos os dados pelo tempo
+                    necessário ao atendimento e às obrigações legais e fiscais.
+                  </p>
+                  <p>
+                    <strong>Seus direitos:</strong> você pode pedir confirmação de
+                    que tratamos seus dados, acesso, correção, exclusão, portabilidade
+                    e a retirada do consentimento, conforme o art. 18 da LGPD. Escreva
+                    para{' '}
+                    <a
+                      className="underline text-[#052858]"
+                      href={`mailto:${company.email}`}
+                    >
+                      {company.email}
+                    </a>{' '}
+                    e respondemos em prazo razoável.
+                  </p>
+                  <p className="text-xs text-slate-500">
+                    Última atualização: 4 de dezembro de 2026.
                   </p>
                 </>
               )}
