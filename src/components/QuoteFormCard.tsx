@@ -341,7 +341,7 @@ export function QuoteFormCard({
   const stageOptions =
     profile === 'miles' ? QUALIFICATION_STAGES_MILES : QUALIFICATION_STAGES_DEFAULT;
 
-  // Campos comuns (preservados ao alternar entre Rápida e Completa)
+  // Campos comuns (preservados ao alternar entre Simples e Completa)
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
@@ -583,7 +583,7 @@ export function QuoteFormCard({
     }
 
     if (usesOriginDestination) {
-      if (formVariant === 'qualified' && (!cleanOrigin || cleanOrigin.length < 2)) {
+      if (!cleanOrigin || cleanOrigin.length < 2) {
         newErrors.origin = 'Informe a cidade ou aeroporto de origem.';
       }
       if (!cleanDestination || cleanDestination.length < 2) {
@@ -619,11 +619,13 @@ export function QuoteFormCard({
       }
     }
 
-    // Validação de datas: obrigatória na Completa; na Rápida valida consistência caso preenchida
+    // Validação de datas: obrigatória nos dois modos (Simples e Completa)
     if (profile !== 'miles' && !noDatesYet) {
-      if (formVariant === 'qualified' && !departureDate) {
+      if (!departureDate) {
         newErrors.departureDate =
-          'Informe a data prevista ou marque "Ainda não defini as datas".';
+          formVariant === 'qualified'
+            ? 'Informe a data prevista ou marque "Ainda não defini as datas".'
+            : 'Informe a data prevista da viagem.';
       } else if (departureDate && departureDate < todayIso) {
         newErrors.departureDate = 'Escolha uma data igual ou posterior a hoje.';
       }
@@ -633,7 +635,7 @@ export function QuoteFormCard({
         ((profile !== 'air' && profile !== 'package') || tripType === 'Ida e volta');
 
       if (showsReturnDate) {
-        if (formVariant === 'qualified' && !returnDate) {
+        if (!returnDate) {
           newErrors.returnDate = 'Informe a data de retorno/saída.';
         } else if (returnDate && departureDate && returnDate < departureDate) {
           newErrors.returnDate =
@@ -642,7 +644,7 @@ export function QuoteFormCard({
       }
     }
 
-    if (stageIndex === null) {
+    if (stageIndex === null && (formVariant === 'qualified' || profile === 'miles')) {
       newErrors.stage =
         'Selecione em qual etapa você está para personalizarmos seu atendimento.';
     }
@@ -870,10 +872,10 @@ export function QuoteFormCard({
       }
     }
 
-    if (formVariant === 'qualified' && passengerParts.length > 0) {
+    if (passengerParts.length > 0) {
       lines.push(`*Viajantes:* ${passengerParts[0]}`);
     }
-    lines.push(`*Etapa atual:* ${currentStageText}`);
+    if (stageIndex !== null) lines.push(`*Etapa atual:* ${currentStageText}`);
     const cleanAnchorQuote = existingQuoteDetails.trim();
     if (hasExistingQuoteStage && cleanAnchorQuote) {
       lines.push(`*Cotação anterior / referência:* ${cleanAnchorQuote}`);
@@ -947,7 +949,7 @@ export function QuoteFormCard({
     if (usesOriginDestination) {
       crmObsParts.push(`Tipo: ${tripType}`);
     }
-    crmObsParts.push(`Etapa: ${currentStageText}`);
+    if (stageIndex !== null) crmObsParts.push(`Etapa: ${currentStageText}`);
     if (hasExistingQuoteStage && cleanAnchorQuote) {
       crmObsParts.push(`Cotação anterior: ${cleanAnchorQuote}`);
     }
@@ -1103,7 +1105,7 @@ export function QuoteFormCard({
   )}`;
 
   const renderDateSection = () => {
-    const reqMark = formVariant === 'qualified' && !noDatesYet ? ' *' : '';
+    const reqMark = !noDatesYet ? ' *' : '';
     const startLabel =
       profile === 'lodging'
         ? `Check-in (entrada)${reqMark}`
@@ -1268,6 +1270,7 @@ export function QuoteFormCard({
           )}
         </div>
 
+        {formVariant === 'qualified' && (
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-0.5">
           <label className="inline-flex items-center gap-2 text-xs text-slate-700 cursor-pointer select-none">
             <input
@@ -1289,12 +1292,13 @@ export function QuoteFormCard({
             <span>Ainda não defini as datas</span>
           </label>
         </div>
+        )}
       </div>
     );
   };
 
-  const renderPassengerCounters = () => (
-    <div className="grid grid-cols-3 gap-2.5">
+  const renderPassengerCounters = (showInfants = true) => (
+    <div className={`grid ${showInfants ? 'grid-cols-3' : 'grid-cols-2'} gap-2.5`}>
       <div>
         <span className="block text-xs font-semibold text-[#052858] mb-1.5">
           Adultos
@@ -1368,6 +1372,7 @@ export function QuoteFormCard({
         </div>
       </div>
 
+      {showInfants && (
       <div>
         <span className="block text-xs font-semibold text-[#052858] mb-1.5">
           Bebês <span className="text-[10px] font-normal text-slate-500">(colo)</span>
@@ -1406,6 +1411,7 @@ export function QuoteFormCard({
           </button>
         </div>
       </div>
+      )}
     </div>
   );
 
@@ -1676,6 +1682,7 @@ export function QuoteFormCard({
                     aria-selected={formVariant === 'short'}
                     onClick={() => {
                       setFormVariant('short');
+                      setNoDatesYet(false);
                       setErrors((prev) => ({
                         ...prev,
                         origin: '',
@@ -1691,7 +1698,7 @@ export function QuoteFormCard({
                         : 'text-slate-600 hover:text-[#052858]'
                     }`}
                   >
-                    Rápida (30s)
+                    Simples
                   </button>
                   <button
                     type="button"
@@ -1910,8 +1917,6 @@ export function QuoteFormCard({
                         ? 'Aeroporto ou local de embarque *'
                         : profile === 'car'
                         ? 'Cidade ou aeroporto de retirada *'
-                        : formVariant === 'short'
-                        ? 'Cidade ou aeroporto de origem'
                         : 'Cidade ou aeroporto de origem *'}
                     </label>
                     <div className="relative group">
@@ -2728,9 +2733,9 @@ export function QuoteFormCard({
                 ) : (
                   /* MODO RÁPIDO (30s) PARA SERVIÇOS DE VIAGEM */
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-                    <div className="lg:col-span-6">{renderDateSection()}</div>
-                    <div className="lg:col-span-6">
-                      {renderStageSelector('grid-cols-1 sm:grid-cols-2')}
+                    <div className="lg:col-span-7">{renderDateSection()}</div>
+                    <div className="lg:col-span-5">
+                      {usesPassengers && renderPassengerCounters(false)}
                     </div>
                   </div>
                 )}
