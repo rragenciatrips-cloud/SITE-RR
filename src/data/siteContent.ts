@@ -779,6 +779,9 @@ export const CLIENT_EXPERIENCE_GALLERY: GalleryPhoto[] = [
   },
 ];
 
+/** Nota e total de avaliações do perfil no Google. Atualize aqui quando mudar (conferido em 05/12/2026). */
+export const GOOGLE_REVIEWS = { score: '5,0', totalReviews: 23 } as const;
+
 export const REAL_TESTIMONIALS: RealTestimonial[] = [
   {
     id: 'deusivan-martins',

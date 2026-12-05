@@ -12,6 +12,7 @@ import {
   Play,
 } from 'lucide-react';
 import {
+  GOOGLE_REVIEWS,
   REAL_TESTIMONIALS,
   SITE_CONFIG,
   RealTestimonial,
@@ -52,7 +53,6 @@ export function TestimonialsSection({
 
   const featuredReviews = REAL_TESTIMONIALS.filter((item) => Boolean(item.photoUrl));
   const carouselReviews = REAL_TESTIMONIALS.filter((item) => !item.photoUrl);
-  const totalReviews = REAL_TESTIMONIALS.length;
   const featuredTotal = featuredReviews.length;
   const carouselTotal = carouselReviews.length;
   const showSkeletons = isLoading || hydrating;
@@ -208,7 +208,7 @@ export function TestimonialsSection({
                   ))}
                 </span>
                 <span className="font-tabular">
-                  5,0 no Google · {totalReviews} relatos reais publicados
+                  {GOOGLE_REVIEWS.score} no Google · {GOOGLE_REVIEWS.totalReviews} avaliações
                 </span>
               </div>
 
@@ -520,7 +520,7 @@ export function TestimonialsSection({
                     aria-hidden="true"
                   />
                   <span>
-                    Mais {carouselTotal} avaliações verificadas no Google ({totalReviews} relatos reais)
+                    Mais {carouselTotal} avaliações selecionadas · {GOOGLE_REVIEWS.totalReviews} no total no Google
                   </span>
                 </div>
 
