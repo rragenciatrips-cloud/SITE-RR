@@ -405,15 +405,15 @@ export const SAVINGS_CASES: SavingsCase[] = [
         id: 'gol-concorrencia',
         label: '2. Agências no mercado (até R$ 908)',
         summary:
-          'Concorrentes no mesmo voo: maxmilhas R$ 802, Booking R$ 845, Mytrip R$ 881 e 123Milhas R$ 908',
+          'Outras agências online no mesmo voo, entre R$ 782 e R$ 908 (consulta de 01/12/2026)',
         src: '/assets/aistudio/image_bc51b5d3.png',
-        alt: 'Captura real comparando preços de agências online concorrentes no mesmo voo entre R$ 782 e R$ 908',
+        alt: 'Captura real comparando preços de outras agências online no mesmo voo entre R$ 782 e R$ 908',
       },
       {
         id: 'gol-smiles',
         label: '3. Mesmo voo via Smiles na RR (R$ 763 final)',
         summary:
-          '38.600 milhas (19.300 ida + 19.300 volta) + taxas e serviço RR = R$ 763,00 (abaixo da GOL e da concorrência)',
+          '38.600 milhas (19.300 ida + 19.300 volta) + taxas e serviço RR = R$ 763,00 (abaixo da GOL e das outras agências consultadas)',
         src: '/assets/aistudio/image_440d2836.png',
         alt: 'Captura real da busca na Smiles entre Brasília e Fortaleza de 07/03 a 14/03 por 19.300 milhas na ida e 19.300 milhas na volta',
       },
@@ -973,7 +973,7 @@ export const SUPPORT_STAGES = [
 ];
 
 export const FRAUD_ALERT_SIGNS = [
-  'Preços muito abaixo do mercado sem explicação da origem da emissão.',
+  'Preços muito abaixo do mercado sem explicação clara de como a emissão é feita (a RR mostra o comparativo e explica o uso de milhas).',
   'Vendedores sem CNPJ, endereço ou registro no Cadastur verificáveis.',
   'Pressa para transferir PIX antes de conferir dados da empresa e da reserva.',
   'Falta de avaliações públicas reais e dificuldade de identificar os responsáveis.',
