@@ -421,7 +421,6 @@ export function TestimonialsSection({
                                         {review.author}
                                       </h3>
                                       <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
-                                        {review.timeframe} ·{' '}
                                         {review.highlightLabel}
                                       </p>
                                     </div>
@@ -572,7 +571,7 @@ export function TestimonialsSection({
                             {item.author}
                           </h3>
                           <p className="text-xs text-slate-600 mt-0.5">
-                            {item.origin} · {item.timeframe}
+                            {item.origin}
                           </p>
                         </div>
 
@@ -670,7 +669,7 @@ export function TestimonialsSection({
                 id="review-modal-title"
                 className="font-display text-lg font-bold text-[#052858] capitalize mt-0.5"
               >
-                {selectedReview.author} · {selectedReview.timeframe}
+                {selectedReview.author}
               </h3>
             </div>
 
